@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="id" data-theme="dark">
 <head>
+  <script>(function(){try{var t=localStorage.getItem("adminHMD.colorTheme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);document.documentElement.setAttribute("data-bs-theme",t);}catch(e){}})();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Absensi FamilyMart - Profil Pengguna">
@@ -193,7 +194,7 @@
             <div class="mb-3">
               <label for="currentPassword" class="form-label fw-semibold">Password Saat Ini</label>
               <div class="input-group">
-                <input type="password" class="form-control @error('current_password') is-invalid @enderror" id="currentPassword" name="current_password" placeholder="••••••••" required>
+                <input type="password" class="form-control @error('current_password') is-invalid @enderror" id="currentPassword" name="current_password" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" required>
                 <button class="btn btn-outline-secondary" type="button" onclick="togglePasswordVisibility('currentPassword', 'eyeIconCurrent')">
                   <i class="bi bi-eye" id="eyeIconCurrent"></i>
                 </button>
@@ -206,7 +207,7 @@
             <div class="mb-3">
               <label for="newPassword" class="form-label fw-semibold">Password Baru</label>
               <div class="input-group">
-                <input type="password" class="form-control @error('new_password') is-invalid @enderror" id="newPassword" name="new_password" placeholder="••••••••" required minlength="6">
+                <input type="password" class="form-control @error('new_password') is-invalid @enderror" id="newPassword" name="new_password" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" required minlength="6">
                 <button class="btn btn-outline-secondary" type="button" onclick="togglePasswordVisibility('newPassword', 'eyeIconNew')">
                   <i class="bi bi-eye" id="eyeIconNew"></i>
                 </button>
@@ -220,7 +221,7 @@
             <div class="mb-3">
               <label for="newPasswordConfirmation" class="form-label fw-semibold">Konfirmasi Password Baru</label>
               <div class="input-group">
-                <input type="password" class="form-control" id="newPasswordConfirmation" name="new_password_confirmation" placeholder="••••••••" required minlength="6">
+                <input type="password" class="form-control" id="newPasswordConfirmation" name="new_password_confirmation" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" required minlength="6">
                 <button class="btn btn-outline-secondary" type="button" onclick="togglePasswordVisibility('newPasswordConfirmation', 'eyeIconConfirm')">
                   <i class="bi bi-eye" id="eyeIconConfirm"></i>
                 </button>

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="id" data-theme="dark">
 <head>
+  <script>(function(){try{var t=localStorage.getItem("adminHMD.colorTheme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);document.documentElement.setAttribute("data-bs-theme",t);}catch(e){}})();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Absensi FamilyMart - Dashboard Portal Presensi Karyawan">
@@ -60,7 +61,7 @@
               <span class="page-icon"><i class="bi bi-speedometer2" aria-hidden="true"></i></span>
               <div>
                 <p class="eyebrow mb-1">PORTAL KARYAWAN</p>
-                <h1 class="h3 mb-1">Halo, {{ $user->name }} 👋</h1>
+                <h1 class="h3 mb-1">Halo, {{ $user->name }} ðŸ‘‹</h1>
                 <p class="text-muted mb-0"><i class="bi bi-calendar3 me-1"></i> {{ $todayStatus['date_formatted'] }} &bull; <span id="liveClock" class="fw-semibold text-primary">00:00:00 WIB</span></p>
               </div>
             </div>

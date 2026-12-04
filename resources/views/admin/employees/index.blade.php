@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="id" data-theme="dark">
 <head>
+  <script>(function(){try{var t=localStorage.getItem("adminHMD.colorTheme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);document.documentElement.setAttribute("data-bs-theme",t);}catch(e){}})();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Absensi FamilyMart - Kelola Data Karyawan (CRUD)">
@@ -279,7 +280,7 @@
             <div class="mb-3">
               <label for="employeePassword" class="form-label">Password Login</label>
               <div class="input-group">
-                <input type="password" class="form-control" id="employeePassword" name="password" placeholder="••••••••" required minlength="6">
+                <input type="password" class="form-control" id="employeePassword" name="password" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" required minlength="6">
                 <button class="btn btn-outline-secondary" type="button" onclick="togglePasswordVisibility('employeePassword', 'eyeIconEmp')" title="Tampilkan/Sembunyikan Kata Sandi">
                   <i class="bi bi-eye" id="eyeIconEmp" aria-hidden="true"></i>
                 </button>
@@ -343,7 +344,7 @@
             <div class="mb-3">
               <label for="editEmpPassword" class="form-label fw-semibold">Reset Password Baru (Opsional)</label>
               <div class="input-group">
-                <input type="password" class="form-control" id="editEmpPassword" name="password" placeholder="••••••••" minlength="6">
+                <input type="password" class="form-control" id="editEmpPassword" name="password" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" minlength="6">
                 <button class="btn btn-outline-secondary" type="button" onclick="togglePasswordVisibility('editEmpPassword', 'eyeIconEditEmp')" title="Tampilkan/Sembunyikan Kata Sandi">
                   <i class="bi bi-eye" id="eyeIconEditEmp" aria-hidden="true"></i>
                 </button>

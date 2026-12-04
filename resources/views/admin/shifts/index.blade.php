@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="id" data-theme="dark">
 <head>
+  <script>(function(){try{var t=localStorage.getItem("adminHMD.colorTheme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);document.documentElement.setAttribute("data-bs-theme",t);}catch(e){}})();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Absensi FamilyMart - Kelola Shift & Jadwal Kerja Karyawan">

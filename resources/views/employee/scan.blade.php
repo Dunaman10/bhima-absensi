@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="id" data-theme="dark">
 <head>
+  <script>(function(){try{var t=localStorage.getItem("adminHMD.colorTheme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);document.documentElement.setAttribute("data-bs-theme",t);}catch(e){}})();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="description" content="Absensi FamilyMart - Kamera Presensi Mobile UX">
@@ -708,14 +709,14 @@
 
     function calculateDistance(lat1, lon1, lat2, lon2) {
       const R = 6371e3;
-      const φ1 = lat1 * Math.PI/180;
-      const φ2 = lat2 * Math.PI/180;
-      const Δφ = (lat2-lat1) * Math.PI/180;
-      const Δλ = (lon2-lon1) * Math.PI/180;
+      const Ï†1 = lat1 * Math.PI/180;
+      const Ï†2 = lat2 * Math.PI/180;
+      const Î”Ï† = (lat2-lat1) * Math.PI/180;
+      const Î”Î» = (lon2-lon1) * Math.PI/180;
 
-      const a = Math.sin(Δφ/2) * Math.sin(Δφ/2) +
-                Math.cos(φ1) * Math.cos(φ2) *
-                Math.sin(Δλ/2) * Math.sin(Δλ/2);
+      const a = Math.sin(Î”Ï†/2) * Math.sin(Î”Ï†/2) +
+                Math.cos(Ï†1) * Math.cos(Ï†2) *
+                Math.sin(Î”Î»/2) * Math.sin(Î”Î»/2);
       const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
 
       return Math.round(R * c);

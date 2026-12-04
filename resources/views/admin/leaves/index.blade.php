@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="id" data-theme="dark">
 <head>
+  <script>(function(){try{var t=localStorage.getItem("adminHMD.colorTheme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);document.documentElement.setAttribute("data-bs-theme",t);}catch(e){}})();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Absensi FamilyMart - Kelola Perizinan Karyawan">
@@ -260,9 +261,9 @@
                           'status' => $leave->status,
                           'attachment_url' => $leave->attachment_path ? asset('storage/' . $leave->attachment_path) : null,
                           'attachment_name' => $leave->attachment_path ? basename($leave->attachment_path) : null,
-                          'submitted' => \Carbon\Carbon::parse($leave->created_at)->timezone('Asia/Jakarta')->translatedFormat('d M Y — H:i') . ' WIB',
+                          'submitted' => \Carbon\Carbon::parse($leave->created_at)->timezone('Asia/Jakarta')->translatedFormat('d M Y â€” H:i') . ' WIB',
                           'reviewer_name' => $leave->reviewer ? $leave->reviewer->name : null,
-                          'reviewed_at' => $leave->reviewed_at ? \Carbon\Carbon::parse($leave->reviewed_at)->timezone('Asia/Jakarta')->translatedFormat('d M Y — H:i') . ' WIB' : null,
+                          'reviewed_at' => $leave->reviewed_at ? \Carbon\Carbon::parse($leave->reviewed_at)->timezone('Asia/Jakarta')->translatedFormat('d M Y â€” H:i') . ' WIB' : null,
                           'reject_reason' => $leave->reject_reason,
                         ]) }})">
                           <i class="bi bi-eye"></i>
