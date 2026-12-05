@@ -1,7 +1,7 @@
-﻿{
+{
   "id": "/",
   "name": "Bhima Absensi",
-  "short_name": "AbsensiFM",
+  "short_name": "Bhima Absensi",
   "description": "Sistem Presensi Modern Berbasis Biometrik Wajah dan Geofencing",
   "start_url": "/",
   "scope": "/",
