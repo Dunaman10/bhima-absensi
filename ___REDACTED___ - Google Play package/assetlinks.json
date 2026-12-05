@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "id.web.bhimaabsensi.twa",
+        "sha256_cert_fingerprints": ["5C:83:68:F4:5C:22:B6:EB:A0:40:77:1B:E9:6A:46:B4:90:8D:0E:93:A3:CB:CC:43:AB:D4:55:85:CB:90:C4:12"]
+      }
+    }]

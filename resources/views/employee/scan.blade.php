@@ -183,7 +183,7 @@
                       <small class="text-white-50" style="font-size: 0.75rem;">Sedang menyimpan data foto & lokasi presensi Anda.</small>
                     </div>
 
-                    <video id="webcam" class="camera-video" autoplay playsinline></video>
+                    <video id="webcam" class="camera-video" autoplay muted playsinline></video>
                     <canvas id="simulatedCanvas" class="camera-video d-none"></canvas>
                     <canvas id="snapshotCanvas" class="d-none"></canvas>
                     <div class="biometric-overlay">
@@ -305,7 +305,7 @@
           } else {
             video.src = window.URL.createObjectURL(videoStream);
           }
-          video.play();
+          await video.play();
           video.classList.remove('d-none');
           simCanvas.classList.add('d-none');
           fallback.classList.add('d-none');
@@ -313,7 +313,13 @@
           startFaceDetectionLoop();
           return;
         } catch (err) {
-          console.warn("Hardware camera stream fallback triggered.", err);
+          console.warn("Hardware camera stream error:", err);
+          if (err && (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError')) {
+            video.classList.add('d-none');
+            simCanvas.classList.add('d-none');
+            fallback.classList.remove('d-none');
+            return;
+          }
         }
       }
 
@@ -709,14 +715,14 @@
 
     function calculateDistance(lat1, lon1, lat2, lon2) {
       const R = 6371e3;
-      const Ï†1 = lat1 * Math.PI/180;
-      const Ï†2 = lat2 * Math.PI/180;
-      const Î”Ï† = (lat2-lat1) * Math.PI/180;
-      const Î”Î» = (lon2-lon1) * Math.PI/180;
+      const phi1 = lat1 * Math.PI/180;
+      const phi2 = lat2 * Math.PI/180;
+      const deltaPhi = (lat2-lat1) * Math.PI/180;
+      const deltaLambda = (lon2-lon1) * Math.PI/180;
 
-      const a = Math.sin(Î”Ï†/2) * Math.sin(Î”Ï†/2) +
-                Math.cos(Ï†1) * Math.cos(Ï†2) *
-                Math.sin(Î”Î»/2) * Math.sin(Î”Î»/2);
+      const a = Math.sin(deltaPhi/2) * Math.sin(deltaPhi/2) +
+                Math.cos(phi1) * Math.cos(phi2) *
+                Math.sin(deltaLambda/2) * Math.sin(deltaLambda/2);
       const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
 
       return Math.round(R * c);
