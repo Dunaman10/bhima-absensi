@@ -1,9 +1,9 @@
 <aside class="admin-sidebar" id="adminSidebar" aria-label="Employee navigation">
   <div class="sidebar-header">
-    <a class="brand-mark" href="{{ route('employee.dashboard') }}" aria-label="Absensi FamilyMart Employee Portal">
-      <img src="{{ asset('assets/images/logo/icon.png') }}" alt="Logo" style="height: 34px; width: 34px; object-fit: contain; flex-shrink: 0; margin-right: 10px; border-radius: 6px;">
+    <a class="brand-mark" href="{{ route('employee.dashboard') }}" aria-label="Bhima Absensi Employee Portal">
+      <img src="{{ asset('assets/images/logo/icon.png') }}" alt="Logo" style="height: 36px; width: 36px; object-fit: contain; flex-shrink: 0; margin-right: 10px; background: #ffffff; padding: 4px; border-radius: 8px;">
       <span class="brand-copy">
-        <span class="brand-title">Absensi FamilyMart</span>
+        <span class="brand-title">Bhima Absensi</span>
         <span class="brand-subtitle">Portal Presensi Karyawan</span>
       </span>
     </a>

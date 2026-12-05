@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="description" content="Absensi FamilyMart Authentication Page">
-  <title>Login | Absensi FamilyMart</title>
+  <meta name="description" content="Bhima Absensi Authentication Page">
+  <title>Login | Bhima Absensi</title>
   <link rel="icon" type="image/png" href="{{ asset('assets/images/logo/icon.png') }}">
   <link rel="shortcut icon" href="{{ asset('assets/images/logo/icon.png') }}">
 
@@ -13,7 +13,7 @@
   <meta name="theme-color" content="#0a0c10">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Absensi FamilyMart">
+  <meta name="apple-mobile-web-app-title" content="Bhima Absensi">
   <link rel="apple-touch-icon" href="{{ asset('assets/images/logo/icon.png') }}">
 
   <link rel="stylesheet" href="{{ asset('assets/css/bootstrap.min.css') }}">
@@ -28,7 +28,7 @@
   <main class="auth-page">
     <section class="auth-card">
       <a class="auth-brand" href="{{ url('/') }}" style="flex-direction: column; align-items: center; text-align: center; gap: 0.4rem; margin-bottom: 1.5rem;">
-        <img src="{{ asset('assets/images/logo/logo-fm.png') }}" alt="Logo" style="height: 32px; max-width: 180px; width: auto; object-fit: contain;">
+        <img src="{{ asset('assets/images/logo/logo-fm.png') }}" alt="Logo" style="height: 44px; max-width: 180px; width: auto; object-fit: contain; background: #ffffff; padding: 6px 12px; border-radius: 10px;">
         <span style="display: block;">
           <small style="font-size: 0.78rem; display: block; margin-top: 2px; color: var(--admin-muted);">Sistem Presensi Geofencing & Biometrik</small>
         </span>
@@ -56,7 +56,7 @@
         <div class="mb-4">
           <p class="eyebrow mb-1">Akses Terjaga & Aman</p>
           <h1 class="h3 mb-1">Masuk</h1>
-          <p class="text-muted mb-0">Silakan masuk ke akun Absensi FamilyMart Anda.</p>
+          <p class="text-muted mb-0">Silakan masuk ke akun Bhima Absensi Anda.</p>
         </div>
         <div class="mb-3">
           <label class="form-label" for="loginNip">Nomor Induk Pegawai (NIP)</label>

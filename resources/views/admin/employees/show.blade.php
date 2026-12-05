@@ -4,8 +4,8 @@
   <script>(function(){try{var t=localStorage.getItem("adminHMD.colorTheme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);document.documentElement.setAttribute("data-bs-theme",t);}catch(e){}})();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Absensi FamilyMart - Detail Tracking Presensi & Penggajian Karyawan">
-  <title>Detail Presensi & Penggajian - {{ $employee->name }} | Absensi FamilyMart</title>
+  <meta name="description" content="Bhima Absensi - Detail Tracking Presensi & Penggajian Karyawan">
+  <title>Detail Presensi & Penggajian - {{ $employee->name }} | Bhima Absensi</title>
   <link rel="icon" type="image/png" href="{{ asset('assets/images/logo/icon.png') }}">
   <link rel="shortcut icon" href="{{ asset('assets/images/logo/icon.png') }}">
 
@@ -14,7 +14,7 @@
   <meta name="theme-color" content="#0a0c10">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Absensi FamilyMart">
+  <meta name="apple-mobile-web-app-title" content="Bhima Absensi">
   <link rel="apple-touch-icon" href="{{ asset('assets/images/logo/icon.png') }}">
 
   <link rel="stylesheet" href="{{ asset('assets/css/bootstrap.min.css') }}">
@@ -293,7 +293,7 @@
 
           <!-- Print Footer Notice -->
           <div class="d-none d-print-block text-end mt-4 pt-3" style="font-size: 0.8rem; color: #666;">
-            Dicetak dari sistem Absensi FamilyMart pada {{ now()->timezone('Asia/Jakarta')->translatedFormat('d F Y') }}
+            Dicetak dari sistem Bhima Absensi pada {{ now()->timezone('Asia/Jakarta')->translatedFormat('d F Y') }}
           </div>
         </div>
       </main>

@@ -55,7 +55,7 @@ class AttendanceController extends Controller
         $userShift = $user->shift;
 
         $geofence = [
-            'office_name' => $primaryGeofence->office_name ?? 'FamilyMart Head Office',
+            'office_name' => $primaryGeofence->office_name ?? 'Bhima Absensi Head Office',
             'office_lat' => $primaryGeofence->lat ?? -6.208800,
             'office_lng' => $primaryGeofence->lng ?? 106.845600,
             'radius_meters' => $primaryGeofence->radius_in_meters ?? 50,
@@ -148,7 +148,7 @@ class AttendanceController extends Controller
 
         $userShift = $user->shift;
 
-        // Default ke jam kerja FamilyMart jika karyawan belum memiliki shift khusus
+        // Default ke jam kerja Bhima Absensi jika karyawan belum memiliki shift khusus
         $shiftStart = $userShift ? $userShift->start_time : '06:00:00';
         $shiftEnd = $userShift ? $userShift->end_time : '14:00:00';
         $toleranceMin = $userShift ? (int) $userShift->late_tolerance_minutes : 15;

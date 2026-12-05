@@ -4,8 +4,8 @@
   <script>(function(){try{var t=localStorage.getItem("adminHMD.colorTheme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);document.documentElement.setAttribute("data-bs-theme",t);}catch(e){}})();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Absensi FamilyMart - Kelola Data Karyawan (CRUD)">
-  <title>Data Karyawan | Absensi FamilyMart</title>
+  <meta name="description" content="Bhima Absensi - Kelola Data Karyawan (CRUD)">
+  <title>Data Karyawan | Bhima Absensi</title>
   <link rel="icon" type="image/png" href="{{ asset('assets/images/logo/icon.png') }}">
   <link rel="shortcut icon" href="{{ asset('assets/images/logo/icon.png') }}">
 
@@ -14,7 +14,7 @@
   <meta name="theme-color" content="#0a0c10">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Absensi FamilyMart">
+  <meta name="apple-mobile-web-app-title" content="Bhima Absensi">
   <link rel="apple-touch-icon" href="{{ asset('assets/images/logo/icon.png') }}">
 
   <link rel="stylesheet" href="{{ asset('assets/css/bootstrap.min.css') }}">
@@ -257,7 +257,7 @@
             </div>
             <div class="mb-3">
               <label for="employeeEmail" class="form-label">Alamat Email (OTP Reset Sandi)</label>
-              <input type="email" class="form-control" id="employeeEmail" name="email" placeholder="Contoh: fauzi@familymart.com" required>
+              <input type="email" class="form-control" id="employeeEmail" name="email" placeholder="Contoh: fauzi@Bhima Absensi.com" required>
             </div>
             <div class="mb-3">
               <label for="employeePosition" class="form-label">Jabatan / Tim</label>
@@ -318,7 +318,7 @@
             </div>
             <div class="mb-3">
               <label for="editEmpEmail" class="form-label fw-semibold">Alamat Email</label>
-              <input type="email" class="form-control" id="editEmpEmail" name="email" required placeholder="Contoh: fauzi@familymart.com">
+              <input type="email" class="form-control" id="editEmpEmail" name="email" required placeholder="Contoh: fauzi@Bhima Absensi.com">
             </div>
             <div class="mb-3">
               <label for="editEmpPosition" class="form-label fw-semibold">Jabatan / Tim</label>

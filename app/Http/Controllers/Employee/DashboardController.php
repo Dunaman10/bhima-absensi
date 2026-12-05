@@ -47,7 +47,7 @@ class DashboardController extends Controller
         $userShift = $user->shift;
 
         $geofence = [
-            'office_name' => $primaryGeofence->office_name ?? 'FamilyMart Head Office',
+            'office_name' => $primaryGeofence->office_name ?? 'Bhima Absensi Head Office',
             'office_lat' => $primaryGeofence->lat ?? -6.208800,
             'office_lng' => $primaryGeofence->lng ?? 106.845600,
             'radius_meters' => $primaryGeofence->radius_in_meters ?? 50,

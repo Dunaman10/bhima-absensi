@@ -4,8 +4,8 @@
   <script>(function(){try{var t=localStorage.getItem("adminHMD.colorTheme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);document.documentElement.setAttribute("data-bs-theme",t);}catch(e){}})();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Absensi FamilyMart - Dashboard Portal Presensi Karyawan">
-  <title>Dashboard Karyawan | Absensi FamilyMart</title>
+  <meta name="description" content="Bhima Absensi - Dashboard Portal Presensi Karyawan">
+  <title>Dashboard Karyawan | Bhima Absensi</title>
   <link rel="icon" type="image/png" href="{{ asset('assets/images/logo/icon.png') }}">
   <link rel="shortcut icon" href="{{ asset('assets/images/logo/icon.png') }}">
 
@@ -14,7 +14,7 @@
   <meta name="theme-color" content="#0a0c10">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Absensi FamilyMart">
+  <meta name="apple-mobile-web-app-title" content="Bhima Absensi">
   <link rel="apple-touch-icon" href="{{ asset('assets/images/logo/icon.png') }}">
 
   <link rel="stylesheet" href="{{ asset('assets/css/bootstrap.min.css') }}">
@@ -61,7 +61,7 @@
               <span class="page-icon"><i class="bi bi-speedometer2" aria-hidden="true"></i></span>
               <div>
                 <p class="eyebrow mb-1">PORTAL KARYAWAN</p>
-                <h1 class="h3 mb-1">Halo, {{ $user->name }} ðŸ‘‹</h1>
+                <h1 class="h3 mb-1">Halo, {{ $user->name }} &#x1F44B;</h1>
                 <p class="text-muted mb-0"><i class="bi bi-calendar3 me-1"></i> {{ $todayStatus['date_formatted'] }} &bull; <span id="liveClock" class="fw-semibold text-primary">00:00:00 WIB</span></p>
               </div>
             </div>

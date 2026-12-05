@@ -21,6 +21,10 @@
 /storage/*.key
 /storage/pail
 /vendor
+/brag-output/
+/brag-output-*/
+vendor.zip
+forceDelete()
 _ide_helper.php
 Homestead.json
 Homestead.yaml
