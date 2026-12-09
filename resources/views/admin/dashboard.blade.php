@@ -54,7 +54,8 @@
           <!-- Metrik Ringkasan Utama Dashboard -->
           <section class="row g-3 mt-1" aria-label="Key HRIS metrics">
             <div class="col-12 col-sm-6 col-xl-3">
-              <article class="metric-card metric-primary">
+              <a href="{{ route('admin.employees.index') }}" class="text-decoration-none d-block" style="color: inherit;">
+                <article class="metric-card metric-primary" style="cursor: pointer;">
                 <div class="metric-top">
                   <span class="metric-label">TOTAL KARYAWAN</span>
                   <span class="metric-icon"><i class="bi bi-people-fill" aria-hidden="true"></i></span>
@@ -64,11 +65,13 @@
                   <span class="text-success">Aktif</span>
                   <span>terdaftar di sistem</span>
                 </div>
-              </article>
+                </article>
+              </a>
             </div>
 
             <div class="col-12 col-sm-6 col-xl-3">
-              <article class="metric-card metric-success">
+              <a href="{{ route('admin.attendance_logs.index') }}" class="text-decoration-none d-block" style="color: inherit;">
+                <article class="metric-card metric-success" style="cursor: pointer;">
                 <div class="metric-top">
                   <span class="metric-label">HADIR HARI INI</span>
                   <span class="metric-icon"><i class="bi bi-person-check-fill" aria-hidden="true"></i></span>
@@ -78,11 +81,13 @@
                   <span class="text-success">Terverifikasi</span>
                   <span>presensi masuk</span>
                 </div>
-              </article>
+                </article>
+              </a>
             </div>
 
             <div class="col-12 col-sm-6 col-xl-3">
-              <article class="metric-card metric-warning">
+              <a href="{{ route('admin.attendance_logs.index') }}" class="text-decoration-none d-block" style="color: inherit;">
+                <article class="metric-card metric-warning" style="cursor: pointer;">
                 <div class="metric-top">
                   <span class="metric-label">TERLAMBAT</span>
                   <span class="metric-icon"><i class="bi bi-clock-history" aria-hidden="true"></i></span>
@@ -92,11 +97,13 @@
                   <span class="text-warning">Terlambat</span>
                   <span>masuk kerja</span>
                 </div>
-              </article>
+                </article>
+              </a>
             </div>
 
             <div class="col-12 col-sm-6 col-xl-3">
-              <article class="metric-card metric-danger">
+              <a href="{{ route('admin.attendance_logs.index') }}" class="text-decoration-none d-block" style="color: inherit;">
+                <article class="metric-card metric-danger" style="cursor: pointer;">
                 <div class="metric-top">
                   <span class="metric-label">DI LUAR RADIUS</span>
                   <span class="metric-icon"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i></span>
@@ -106,14 +113,15 @@
                   <span class="text-danger">Alert</span>
                   <span>perlu verifikasi</span>
                 </div>
-              </article>
+                </article>
+              </a>
             </div>
           </section>
 
           <!-- Metrik Perizinan Karyawan -->
           <section class="row g-3 mt-1" aria-label="Leave and permission metrics">
             <div class="col-12 col-sm-6">
-              <article class="metric-card" style="border-left: 4px solid var(--accent-warning, #f59e0b);">
+              <article class="metric-card" style="cursor: pointer; border-left: 4px solid var(--accent-warning, #f59e0b);" onclick="window.location='{{ route('admin.leaves.index', ['status' => 'PENDING']) }}'">
                 <div class="d-flex justify-content-between align-items-center">
                   <div>
                     <span class="metric-label text-warning"><i class="bi bi-clock-history me-1"></i>PERIZINAN PENDING</span>
@@ -131,7 +139,7 @@
             </div>
 
             <div class="col-12 col-sm-6">
-              <article class="metric-card" style="border-left: 4px solid var(--accent-info, #3b82f6);">
+              <article class="metric-card" style="cursor: pointer; border-left: 4px solid var(--accent-info, #3b82f6);" onclick="window.location='{{ route('admin.leaves.index') }}'">
                 <div class="d-flex justify-content-between align-items-center">
                   <div>
                     <span class="metric-label text-info"><i class="bi bi-calendar-check me-1"></i>SEDANG CUTI / IZIN HARI INI</span>
