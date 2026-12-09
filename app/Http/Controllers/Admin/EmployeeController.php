@@ -15,14 +15,14 @@ class EmployeeController extends Controller
      */
     public function index(Request $request)
     {
-        $totalEmployees = User::count();
-        $activeEmployees = User::where('account_status', 'Aktif')->count();
-        $pendingBiometric = User::where('account_status', 'Pending Biometrik')->count();
-        $inactiveEmployees = User::where('account_status', 'Non-Aktif')->count();
+        $totalEmployees = User::where('role', '!=', 'admin')->count();
+        $activeEmployees = User::where('role', '!=', 'admin')->where('account_status', 'Aktif')->count();
+        $pendingBiometric = User::where('role', '!=', 'admin')->where('account_status', 'Pending Biometrik')->count();
+        $inactiveEmployees = User::where('role', '!=', 'admin')->where('account_status', 'Non-Aktif')->count();
 
         $nextNip = User::generateNextNip();
 
-        $query = User::with('shift');
+        $query = User::with('shift')->where('role', '!=', 'admin');
 
         if ($request->filled('search')) {
             $search = $request->search;
@@ -231,6 +231,12 @@ class EmployeeController extends Controller
     public function destroy($id)
     {
         $user = User::withTrashed()->findOrFail($id);
+
+        if ($user->id === auth()->id()) {
+            return redirect()->route('admin.employees.index')
+                ->with('error', 'Anda tidak dapat menghapus akun Anda sendiri yang sedang digunakan.');
+        }
+
         $name = $user->name;
 
         // Delete associated attendance logs first
