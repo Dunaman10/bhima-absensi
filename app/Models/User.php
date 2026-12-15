@@ -118,4 +118,20 @@ class User extends Authenticatable
 
         return $prefix.str_pad($nextNum, 3, '0', STR_PAD_LEFT);
     }
+
+    /**
+     * Resolve the active operational shift date for this user.
+     * Overnight shifts (e.g. 23:00 - 07:00) keep yesterday's date until 12:00 WIB.
+     */
+    public function getActiveShiftDate(): string
+    {
+        $now = now()->timezone('Asia/Jakarta');
+        $shift = $this->shift;
+
+        if ($shift && $shift->start_time > $shift->end_time && $now->format('H:i:s') < '12:00:00') {
+            return $now->copy()->subDay()->toDateString();
+        }
+
+        return $now->toDateString();
+    }
 }

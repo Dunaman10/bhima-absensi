@@ -22,7 +22,7 @@ class AttendanceController extends Controller
     public function scan()
     {
         $user = Auth::user();
-        $today = now()->timezone('Asia/Jakarta')->toDateString();
+        $today = $user->getActiveShiftDate();
         $currentTime = now()->timezone('Asia/Jakarta')->format('H:i:s');
 
         $primaryGeofence = GeofenceSetting::where('is_active', true)->first()
@@ -130,7 +130,7 @@ class AttendanceController extends Controller
         ]);
 
         $user = Auth::user();
-        $today = now()->timezone('Asia/Jakarta')->toDateString();
+        $today = $user->getActiveShiftDate();
         $currentTime = now()->timezone('Asia/Jakarta')->format('H:i:s');
 
         $geofence = GeofenceSetting::where('is_active', true)->first()

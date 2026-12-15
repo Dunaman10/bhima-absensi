@@ -15,7 +15,7 @@ class DashboardController extends Controller
     public function index()
     {
         $user = Auth::user();
-        $today = now()->timezone('Asia/Jakarta')->toDateString();
+        $today = $user->getActiveShiftDate();
 
         $primaryGeofence = GeofenceSetting::where('is_active', true)->first()
             ?? GeofenceSetting::first();
