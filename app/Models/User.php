@@ -121,15 +121,33 @@ class User extends Authenticatable
 
     /**
      * Resolve the active operational shift date for this user.
-     * Overnight shifts (e.g. 23:00 - 07:00) keep yesterday's date until 12:00 WIB.
+     * Handles overnight shifts (e.g. 23:00 - 07:00) AND late checkouts past midnight (e.g. 00:00).
      */
     public function getActiveShiftDate(): string
     {
         $now = now()->timezone('Asia/Jakarta');
+        $yesterday = $now->copy()->subDay()->toDateString();
         $shift = $this->shift;
 
+        // 1. Overnight shift (e.g. 23:00 - 07:00) before 12:00 WIB belongs to yesterday's cycle
         if ($shift && $shift->start_time > $shift->end_time && $now->format('H:i:s') < '12:00:00') {
-            return $now->copy()->subDay()->toDateString();
+            return $yesterday;
+        }
+
+        // 2. Any shift where user checked in yesterday, hasn't checked out yet, and it's still early morning (< 06:00 WIB)
+        if ($now->format('H:i:s') < '06:00:00') {
+            $hasOpenYesterdayCheckIn = $this->attendanceLogs()
+                ->whereDate('date', $yesterday)
+                ->where('type', 'MASUK')
+                ->exists()
+                && ! $this->attendanceLogs()
+                    ->whereDate('date', $yesterday)
+                    ->where('type', 'PULANG')
+                    ->exists();
+
+            if ($hasOpenYesterdayCheckIn) {
+                return $yesterday;
+            }
         }
 
         return $now->toDateString();
