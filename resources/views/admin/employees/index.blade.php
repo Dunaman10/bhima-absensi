@@ -172,10 +172,12 @@
                     <td><span class="fw-mono text-muted">{{ $emp->nip }}</span></td>
                     <td>{{ $emp->position ?? '-' }}</td>
                     <td>
-                      @if($emp->shift)
+                      @if($emp->custom_start_time && $emp->custom_end_time)
+                        <span class="badge text-bg-primary"><i class="bi bi-sliders me-1"></i>Custom ({{ substr($emp->custom_start_time, 0, 5) }} - {{ substr($emp->custom_end_time, 0, 5) }})</span>
+                      @elseif($emp->shift)
                         <span class="badge text-bg-info"><i class="bi bi-clock me-1"></i>{{ $emp->shift->name }}</span>
                       @else
-                        <span class="badge text-bg-secondary">Default</span>
+                        <span class="badge text-bg-secondary">Belum Diatur</span>
                       @endif
                     </td>
                     <td>
@@ -191,7 +193,7 @@
                       <a href="{{ route('admin.employees.show', $emp->id) }}" class="btn btn-light btn-sm text-info me-1" title="Detail Presensi & Penggajian">
                         <i class="bi bi-eye"></i>
                       </a>
-                      <button type="button" class="btn btn-light btn-sm text-primary me-1" title="Edit Karyawan" onclick="openEditEmpModal({{ $emp->id }}, '{{ addslashes($emp->name) }}', '{{ $emp->nip }}', '{{ addslashes($emp->position ?? '') }}', '{{ addslashes($emp->email ?? '') }}', '{{ $emp->account_status }}', {{ $emp->shift_id ?? 'null' }})">
+                      <button type="button" class="btn btn-light btn-sm text-primary me-1" title="Edit Karyawan" onclick="openEditEmpModal({{ $emp->id }}, '{{ addslashes($emp->name) }}', '{{ $emp->nip }}', '{{ addslashes($emp->position ?? '') }}', '{{ addslashes($emp->email ?? '') }}', '{{ $emp->account_status }}', {{ $emp->shift_id ?? 'null' }}, '{{ $emp->custom_start_time ? substr($emp->custom_start_time, 0, 5) : '' }}', '{{ $emp->custom_end_time ? substr($emp->custom_end_time, 0, 5) : '' }}')">
                         <i class="bi bi-pencil"></i>
                       </button>
                       <form id="deleteFormEmp_{{ $emp->id }}" action="{{ route('admin.employees.destroy', $emp->id) }}" method="POST" class="d-inline">
@@ -265,12 +267,23 @@
             </div>
             <div class="mb-3">
               <label for="employeeShift" class="form-label">Penugasan Shift Kerja</label>
-              <select class="form-select" id="employeeShift" name="shift_id" required>
+              <select class="form-select" id="employeeShift" name="shift_id" required onchange="toggleCustomShiftFields('employeeShift', 'createCustomShiftBox', 'createCustomStart', 'createCustomEnd')">
                 <option value="" disabled selected>-- Pilih Shift Kerja --</option>
                 @foreach($shifts as $s)
                   <option value="{{ $s->id }}">{{ $s->name }} ({{ substr($s->start_time,0,5) }} - {{ substr($s->end_time,0,5) }} WIB)</option>
                 @endforeach
+                <option value="custom">Custom Jam Kerja (Atur Manual)</option>
               </select>
+            </div>
+            <div class="row g-2 mb-3 d-none" id="createCustomShiftBox">
+              <div class="col-6">
+                <label for="createCustomStart" class="form-label">Jam Masuk Custom</label>
+                <input type="time" class="form-control" id="createCustomStart" name="custom_start_time">
+              </div>
+              <div class="col-6">
+                <label for="createCustomEnd" class="form-label">Jam Pulang Custom</label>
+                <input type="time" class="form-control" id="createCustomEnd" name="custom_end_time">
+              </div>
             </div>
             <div class="mb-3">
               <label class="form-label">Status Akun Awal</label>
@@ -326,12 +339,23 @@
             </div>
             <div class="mb-3">
               <label for="editEmpShift" class="form-label fw-semibold">Penugasan Shift Kerja</label>
-              <select class="form-select" id="editEmpShift" name="shift_id" required>
+              <select class="form-select" id="editEmpShift" name="shift_id" required onchange="toggleCustomShiftFields('editEmpShift', 'editCustomShiftBox', 'editCustomStart', 'editCustomEnd')">
                 <option value="" disabled>-- Pilih Shift Kerja --</option>
                 @foreach($shifts as $s)
                   <option value="{{ $s->id }}">{{ $s->name }} ({{ substr($s->start_time,0,5) }} - {{ substr($s->end_time,0,5) }} WIB)</option>
                 @endforeach
+                <option value="custom">Custom Jam Kerja (Atur Manual)</option>
               </select>
+            </div>
+            <div class="row g-2 mb-3 d-none" id="editCustomShiftBox">
+              <div class="col-6">
+                <label for="editCustomStart" class="form-label fw-semibold">Jam Masuk Custom</label>
+                <input type="time" class="form-control" id="editCustomStart" name="custom_start_time">
+              </div>
+              <div class="col-6">
+                <label for="editCustomEnd" class="form-label fw-semibold">Jam Pulang Custom</label>
+                <input type="time" class="form-control" id="editCustomEnd" name="custom_end_time">
+              </div>
             </div>
             <div class="mb-3">
               <label for="editEmpStatus" class="form-label fw-semibold">Status Akun</label>
@@ -366,14 +390,36 @@
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
   <script>
-    function openEditEmpModal(id, name, nip, position, email, status, shiftId) {
+    function toggleCustomShiftFields(selectId, boxId, startId, endId) {
+      const selectEl = document.getElementById(selectId);
+      const boxEl = document.getElementById(boxId);
+      const startEl = document.getElementById(startId);
+      const endEl = document.getElementById(endId);
+      if (!selectEl || !boxEl) return;
+
+      const isCustom = selectEl.value === 'custom';
+      boxEl.classList.toggle('d-none', !isCustom);
+      if (startEl) startEl.required = isCustom;
+      if (endEl) endEl.required = isCustom;
+    }
+
+    function openEditEmpModal(id, name, nip, position, email, status, shiftId, customStart, customEnd) {
       document.getElementById('editEmployeeForm').action = `/admin/employees/${id}`;
       document.getElementById('editEmpNip').value = nip;
       document.getElementById('editEmpName').value = name;
       document.getElementById('editEmpEmail').value = email;
       document.getElementById('editEmpPosition').value = position;
       if (document.getElementById('editEmpShift')) {
-        document.getElementById('editEmpShift').value = shiftId || '';
+        if (customStart && customEnd) {
+          document.getElementById('editEmpShift').value = 'custom';
+          document.getElementById('editCustomStart').value = customStart;
+          document.getElementById('editCustomEnd').value = customEnd;
+        } else {
+          document.getElementById('editEmpShift').value = shiftId || '';
+          document.getElementById('editCustomStart').value = '';
+          document.getElementById('editCustomEnd').value = '';
+        }
+        toggleCustomShiftFields('editEmpShift', 'editCustomShiftBox', 'editCustomStart', 'editCustomEnd');
       }
       if (document.getElementById('editEmpStatus')) {
         document.getElementById('editEmpStatus').value = status || 'Aktif';

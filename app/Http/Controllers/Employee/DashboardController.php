@@ -44,17 +44,17 @@ class DashboardController extends Controller
             'date_formatted' => now()->timezone('Asia/Jakarta')->translatedFormat('l, d F Y'),
         ];
 
-        $userShift = $user->shift;
+        $effectiveShift = $user->getEffectiveShift();
 
         $geofence = [
             'office_name' => $primaryGeofence->office_name ?? 'Bhima Absensi Head Office',
             'office_lat' => $primaryGeofence->lat ?? -6.208800,
             'office_lng' => $primaryGeofence->lng ?? 106.845600,
             'radius_meters' => $primaryGeofence->radius_in_meters ?? 50,
-            'shift_name' => $userShift ? $userShift->name : 'Shift Pagi (Bhima Absensi)',
-            'shift_start' => $userShift ? substr($userShift->start_time, 0, 5) : '06:00',
-            'shift_end' => $userShift ? substr($userShift->end_time, 0, 5) : '14:00',
-            'late_tolerance_minutes' => $userShift ? $userShift->late_tolerance_minutes : 15,
+            'shift_name' => $effectiveShift['name'],
+            'shift_start' => substr($effectiveShift['start_time'], 0, 5),
+            'shift_end' => substr($effectiveShift['end_time'], 0, 5),
+            'late_tolerance_minutes' => $effectiveShift['late_tolerance_minutes'],
         ];
 
         $presentCount = AttendanceLog::where('user_id', $user->id)

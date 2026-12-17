@@ -24,6 +24,8 @@ class User extends Authenticatable
         'email',
         'position',
         'shift_id',
+        'custom_start_time',
+        'custom_end_time',
         'password',
         'role',
         'account_status',
@@ -120,6 +122,37 @@ class User extends Authenticatable
     }
 
     /**
+     * Get the effective shift configuration (custom work hours take priority over assigned shift).
+     */
+    public function getEffectiveShift(): array
+    {
+        if ($this->custom_start_time && $this->custom_end_time) {
+            return [
+                'name' => 'Custom Jam Kerja',
+                'start_time' => $this->custom_start_time,
+                'end_time' => $this->custom_end_time,
+                'late_tolerance_minutes' => 15,
+            ];
+        }
+
+        if ($this->shift) {
+            return [
+                'name' => $this->shift->name,
+                'start_time' => $this->shift->start_time,
+                'end_time' => $this->shift->end_time,
+                'late_tolerance_minutes' => (int) $this->shift->late_tolerance_minutes,
+            ];
+        }
+
+        return [
+            'name' => 'Shift Pagi (Bhima Absensi)',
+            'start_time' => '06:00:00',
+            'end_time' => '14:00:00',
+            'late_tolerance_minutes' => 15,
+        ];
+    }
+
+    /**
      * Resolve the active operational shift date for this user.
      * Handles overnight shifts (e.g. 23:00 - 07:00) AND late checkouts past midnight (e.g. 00:00).
      */
@@ -127,10 +160,10 @@ class User extends Authenticatable
     {
         $now = now()->timezone('Asia/Jakarta');
         $yesterday = $now->copy()->subDay()->toDateString();
-        $shift = $this->shift;
+        $effectiveShift = $this->getEffectiveShift();
 
         // 1. Overnight shift (e.g. 23:00 - 07:00) before 12:00 WIB belongs to yesterday's cycle
-        if ($shift && $shift->start_time > $shift->end_time && $now->format('H:i:s') < '12:00:00') {
+        if ($effectiveShift['start_time'] > $effectiveShift['end_time'] && $now->format('H:i:s') < '12:00:00') {
             return $yesterday;
         }
 

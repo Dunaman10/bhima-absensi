@@ -165,17 +165,23 @@ class EmployeeController extends Controller
      */
     public function store(Request $request)
     {
+        $isCustomShift = $request->input('shift_id') === 'custom';
+
         $validated = $request->validate([
             'nip' => 'required|string|max:50|unique:users,nip',
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email|max:255',
             'position' => 'nullable|string|max:255',
-            'shift_id' => 'required|exists:shifts,id',
+            'shift_id' => $isCustomShift ? 'required' : 'required|exists:shifts,id',
+            'custom_start_time' => $isCustomShift ? 'required|date_format:H:i' : 'nullable',
+            'custom_end_time' => $isCustomShift ? 'required|date_format:H:i' : 'nullable',
             'password' => 'required|string|min:6',
         ], [
             'nip.required' => 'NIP wajib diisi.',
             'nip.unique' => 'NIP sudah terdaftar, gunakan NIP lain.',
             'shift_id.required' => 'Penugasan shift kerja wajib dipilih.',
+            'custom_start_time.required' => 'Jam masuk custom wajib diisi.',
+            'custom_end_time.required' => 'Jam pulang custom wajib diisi.',
         ]);
 
         $nip = $validated['nip'];
@@ -185,7 +191,9 @@ class EmployeeController extends Controller
             'name' => $validated['name'],
             'email' => $validated['email'],
             'position' => $validated['position'] ?? null,
-            'shift_id' => $validated['shift_id'] ?? null,
+            'shift_id' => $isCustomShift ? null : $validated['shift_id'],
+            'custom_start_time' => $isCustomShift ? $validated['custom_start_time'].':00' : null,
+            'custom_end_time' => $isCustomShift ? $validated['custom_end_time'].':00' : null,
             'password' => Hash::make($validated['password']),
             'role' => 'user',
             'account_status' => 'Pending Biometrik',
@@ -202,18 +210,24 @@ class EmployeeController extends Controller
     {
         $user = User::findOrFail($id);
 
+        $isCustomShift = $request->input('shift_id') === 'custom';
+
         $validated = $request->validate([
             'nip' => 'required|string|max:50|unique:users,nip,'.$id,
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255|unique:users,email,'.$id,
             'position' => 'nullable|string|max:255',
-            'shift_id' => 'required|exists:shifts,id',
+            'shift_id' => $isCustomShift ? 'required' : 'required|exists:shifts,id',
+            'custom_start_time' => $isCustomShift ? 'required|date_format:H:i' : 'nullable',
+            'custom_end_time' => $isCustomShift ? 'required|date_format:H:i' : 'nullable',
             'account_status' => 'nullable|in:Aktif,Pending Biometrik,Non-Aktif',
             'password' => 'nullable|string|min:6',
         ], [
             'nip.required' => 'NIP wajib diisi.',
             'nip.unique' => 'NIP sudah terdaftar, gunakan NIP lain.',
             'shift_id.required' => 'Penugasan shift kerja wajib dipilih.',
+            'custom_start_time.required' => 'Jam masuk custom wajib diisi.',
+            'custom_end_time.required' => 'Jam pulang custom wajib diisi.',
             'name.required' => 'Nama karyawan wajib diisi.',
             'password.min' => 'Password minimal 6 karakter.',
         ]);
@@ -222,7 +236,9 @@ class EmployeeController extends Controller
         $user->name = $validated['name'];
         $user->email = $validated['email'];
         $user->position = $validated['position'] ?? null;
-        $user->shift_id = $validated['shift_id'] ?? null;
+        $user->shift_id = $isCustomShift ? null : $validated['shift_id'];
+        $user->custom_start_time = $isCustomShift ? $validated['custom_start_time'].':00' : null;
+        $user->custom_end_time = $isCustomShift ? $validated['custom_end_time'].':00' : null;
         if ($request->filled('account_status')) {
             $user->account_status = $validated['account_status'];
         }
