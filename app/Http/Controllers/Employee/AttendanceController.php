@@ -59,7 +59,7 @@ class AttendanceController extends Controller
             'office_lat' => $primaryGeofence->lat ?? -6.208800,
             'office_lng' => $primaryGeofence->lng ?? 106.845600,
             'radius_meters' => $primaryGeofence->radius_in_meters ?? 50,
-            'shift_name' => $userShift ? $userShift->name : 'Shift Pagi (Family Mart)',
+            'shift_name' => $userShift ? $userShift->name : 'Shift Pagi (Bhima Absensi)',
             'shift_start' => $userShift ? substr($userShift->start_time, 0, 5) : '06:00',
             'shift_end' => $userShift ? substr($userShift->end_time, 0, 5) : '14:00',
             'late_tolerance_minutes' => $userShift ? $userShift->late_tolerance_minutes : 15,

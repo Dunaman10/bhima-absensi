@@ -170,11 +170,12 @@ class EmployeeController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email|max:255',
             'position' => 'nullable|string|max:255',
-            'shift_id' => 'nullable|exists:shifts,id',
+            'shift_id' => 'required|exists:shifts,id',
             'password' => 'required|string|min:6',
         ], [
             'nip.required' => 'NIP wajib diisi.',
             'nip.unique' => 'NIP sudah terdaftar, gunakan NIP lain.',
+            'shift_id.required' => 'Penugasan shift kerja wajib dipilih.',
         ]);
 
         $nip = $validated['nip'];
@@ -206,12 +207,13 @@ class EmployeeController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255|unique:users,email,'.$id,
             'position' => 'nullable|string|max:255',
-            'shift_id' => 'nullable|exists:shifts,id',
+            'shift_id' => 'required|exists:shifts,id',
             'account_status' => 'nullable|in:Aktif,Pending Biometrik,Non-Aktif',
             'password' => 'nullable|string|min:6',
         ], [
             'nip.required' => 'NIP wajib diisi.',
             'nip.unique' => 'NIP sudah terdaftar, gunakan NIP lain.',
+            'shift_id.required' => 'Penugasan shift kerja wajib dipilih.',
             'name.required' => 'Nama karyawan wajib diisi.',
             'password.min' => 'Password minimal 6 karakter.',
         ]);

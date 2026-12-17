@@ -265,8 +265,8 @@
             </div>
             <div class="mb-3">
               <label for="employeeShift" class="form-label">Penugasan Shift Kerja</label>
-              <select class="form-select" id="employeeShift" name="shift_id">
-                <option value="">-- Tanpa Shift (Default Office) --</option>
+              <select class="form-select" id="employeeShift" name="shift_id" required>
+                <option value="" disabled selected>-- Pilih Shift Kerja --</option>
                 @foreach($shifts as $s)
                   <option value="{{ $s->id }}">{{ $s->name }} ({{ substr($s->start_time,0,5) }} - {{ substr($s->end_time,0,5) }} WIB)</option>
                 @endforeach
@@ -326,8 +326,8 @@
             </div>
             <div class="mb-3">
               <label for="editEmpShift" class="form-label fw-semibold">Penugasan Shift Kerja</label>
-              <select class="form-select" id="editEmpShift" name="shift_id">
-                <option value="">-- Tanpa Shift (Default Office) --</option>
+              <select class="form-select" id="editEmpShift" name="shift_id" required>
+                <option value="" disabled>-- Pilih Shift Kerja --</option>
                 @foreach($shifts as $s)
                   <option value="{{ $s->id }}">{{ $s->name }} ({{ substr($s->start_time,0,5) }} - {{ substr($s->end_time,0,5) }} WIB)</option>
                 @endforeach
