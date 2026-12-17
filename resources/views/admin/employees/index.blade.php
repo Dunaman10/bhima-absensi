@@ -247,9 +247,9 @@
           </div>
           <div class="modal-body">
             <div class="mb-3">
-              <label for="employeeNip" class="form-label">NIP (Auto-Generated)</label>
-              <input type="text" class="form-control fw-mono bg-body-tertiary" id="employeeNip" name="nip" value="{{ $nextNip }}" readonly title="NIP dibuat otomatis oleh sistem">
-              <small class="text-muted">NIP dibuat otomatis berurutan oleh sistem (Format: EMP{{ date('Y') }}xxx).</small>
+              <label for="employeeNip" class="form-label">NIP (Username Login)</label>
+              <input type="text" class="form-control fw-mono" id="employeeNip" name="nip" value="{{ old('nip') }}" placeholder="Contoh: EMP2026001" required>
+              <small class="text-muted">Masukkan NIP unik yang akan digunakan karyawan untuk login.</small>
             </div>
             <div class="mb-3">
               <label for="employeeName" class="form-label">Nama Lengkap Karyawan</label>
@@ -280,7 +280,7 @@
             <div class="mb-3">
               <label for="employeePassword" class="form-label">Password Login</label>
               <div class="input-group">
-                <input type="password" class="form-control" id="employeePassword" name="password" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" required minlength="6">
+                <input type="password" class="form-control" id="employeePassword" name="password" placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;" required minlength="6">
                 <button class="btn btn-outline-secondary" type="button" onclick="togglePasswordVisibility('employeePassword', 'eyeIconEmp')" title="Tampilkan/Sembunyikan Kata Sandi">
                   <i class="bi bi-eye" id="eyeIconEmp" aria-hidden="true"></i>
                 </button>
@@ -310,7 +310,7 @@
           <div class="modal-body">
             <div class="mb-3">
               <label for="editEmpNip" class="form-label fw-semibold">NIP (Username)</label>
-              <input type="text" class="form-control fw-mono bg-body-tertiary" id="editEmpNip" readonly disabled title="NIP tidak dapat diubah">
+              <input type="text" class="form-control fw-mono" id="editEmpNip" name="nip" required placeholder="Contoh: EMP2026001">
             </div>
             <div class="mb-3">
               <label for="editEmpName" class="form-label fw-semibold">Nama Lengkap Karyawan</label>
@@ -344,7 +344,7 @@
             <div class="mb-3">
               <label for="editEmpPassword" class="form-label fw-semibold">Reset Password Baru (Opsional)</label>
               <div class="input-group">
-                <input type="password" class="form-control" id="editEmpPassword" name="password" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" minlength="6">
+                <input type="password" class="form-control" id="editEmpPassword" name="password" placeholder="&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;&#8226;" minlength="6">
                 <button class="btn btn-outline-secondary" type="button" onclick="togglePasswordVisibility('editEmpPassword', 'eyeIconEditEmp')" title="Tampilkan/Sembunyikan Kata Sandi">
                   <i class="bi bi-eye" id="eyeIconEditEmp" aria-hidden="true"></i>
                 </button>

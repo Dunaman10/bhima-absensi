@@ -166,14 +166,18 @@ class EmployeeController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
+            'nip' => 'required|string|max:50|unique:users,nip',
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email|max:255',
             'position' => 'nullable|string|max:255',
             'shift_id' => 'nullable|exists:shifts,id',
             'password' => 'required|string|min:6',
+        ], [
+            'nip.required' => 'NIP wajib diisi.',
+            'nip.unique' => 'NIP sudah terdaftar, gunakan NIP lain.',
         ]);
 
-        $nip = User::generateNextNip();
+        $nip = $validated['nip'];
 
         User::create([
             'nip' => $nip,
@@ -198,6 +202,7 @@ class EmployeeController extends Controller
         $user = User::findOrFail($id);
 
         $validated = $request->validate([
+            'nip' => 'required|string|max:50|unique:users,nip,'.$id,
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255|unique:users,email,'.$id,
             'position' => 'nullable|string|max:255',
@@ -205,10 +210,13 @@ class EmployeeController extends Controller
             'account_status' => 'nullable|in:Aktif,Pending Biometrik,Non-Aktif',
             'password' => 'nullable|string|min:6',
         ], [
+            'nip.required' => 'NIP wajib diisi.',
+            'nip.unique' => 'NIP sudah terdaftar, gunakan NIP lain.',
             'name.required' => 'Nama karyawan wajib diisi.',
             'password.min' => 'Password minimal 6 karakter.',
         ]);
 
+        $user->nip = $validated['nip'];
         $user->name = $validated['name'];
         $user->email = $validated['email'];
         $user->position = $validated['position'] ?? null;
